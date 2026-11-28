@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>Handy 日本語セットの入れ方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column. Each step = number rail + instruction + a sample screen drawn in CSS. Warnings sit inline at the step they belong to. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --fg: #1b2230;
+  --muted: #5b6577;
+  --line: #c9d0db;
+  --pc: #2f5fd0;
+  --pc-soft: #e8eefc;
+  --warn: #b54708;
+  --warn-soft: #fff4e5;
+  --ok: #1f7a4d;
+  --win-blue: #0a5aa8;
+  --win-blue-fg: #ffffff;
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --surface: #1a2029; --fg: #e6eaf1; --muted: #9aa4b5; --line: #344052;
+  --pc: #7ea2ff; --pc-soft: #1b2640; --warn: #ffb454; --warn-soft: #2e2416; --ok: #5fd39b;
+  --win-blue: #0b4f93; --win-blue-fg: #ffffff; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a2029; --fg: #e6eaf1; --muted: #9aa4b5; --line: #344052;
+  --pc: #7ea2ff; --pc-soft: #1b2640; --warn: #ffb454; --warn-soft: #2e2416; --ok: #5fd39b;
+  --win-blue: #0b4f93; --win-blue-fg: #ffffff; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.8; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; display: grid; gap: 44px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 6.5vw, 44px); line-height: 1.35; letter-spacing: 0.02em; }
+h2 { font-size: 22px; font-weight: 700; line-height: 1.5; }
+h3 { font-size: 18px; font-weight: 700; line-height: 1.5; }
+p { margin: 0; }
+section { display: grid; gap: 16px; }
+.lead { color: var(--muted); font-size: 17px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
+.key { font-family: var(--font-mono); font-size: 0.85em; display: inline-block; padding: 0 8px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--surface); white-space: nowrap; }
+.file { font-family: var(--font-mono); font-size: 0.9em; background: var(--pc-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; }
+.facts div { display: grid; }
+.facts dt { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; font-weight: 700; }
+.facts dd { margin: 0; font-weight: 700; }
+dl { margin: 0; }
+
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: s; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+ol.steps > li::before { content: counter(s); font-family: var(--font-mono); font-size: 16px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--pc); color: var(--bg); font-weight: 700; }
+.step { min-width: 0; display: grid; gap: 12px; }
+.step ul { margin: 0; padding-left: 1.2em; }
+
+.warn { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.warn b { color: var(--warn); }
+.tip { font-size: 14px; color: var(--muted); }
+
+/* sample screens */
+.sample { display: grid; gap: 6px; }
+.sample-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; font-weight: 700; }
+.dlg { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 2px 10px rgb(0 0 0 / 0.08); overflow: hidden; max-width: 460px; font-size: 14px; }
+.dlg-title { padding: 6px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.dlg-body { padding: 14px 16px; display: grid; gap: 8px; line-height: 1.7; }
+.dlg-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 4px; padding: 3px 16px; background: var(--bg); color: var(--fg); }
+.btn.press { border: 2px solid var(--pc); box-shadow: 0 0 0 3px var(--pc-soft); font-weight: 700; }
+.blue { background: var(--win-blue); color: var(--win-blue-fg); border-radius: 8px; max-width: 460px; padding: 18px 20px; display: grid; gap: 10px; font-size: 14px; }
+.blue .big { font-size: 20px; font-weight: 700; line-height: 1.4; }
+.blue .link { text-decoration: underline; font-weight: 700; outline: 2px solid var(--win-blue-fg); outline-offset: 3px; border-radius: 2px; justify-self: start; padding: 0 2px; }
+.blue .btns { display: flex; justify-content: flex-end; gap: 8px; }
+.blue .wbtn { border: 1px solid var(--win-blue-fg); padding: 3px 16px; border-radius: 3px; font-size: 13px; }
+.blue .wbtn.press { background: var(--win-blue-fg); color: var(--win-blue); font-weight: 700; }
+.files { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); max-width: 460px; font-size: 14px; }
+.files div { padding: 6px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
+.files div:last-child { border-bottom: 0; }
+.files .hl { background: var(--pc-soft); font-weight: 700; }
+.files .ico { font-family: var(--font-mono); font-size: 11px; color: var(--muted); width: 44px; }
+.model { border: 2px solid var(--pc); border-radius: 10px; background: var(--surface); padding: 12px 16px; max-width: 460px; display: grid; gap: 4px; }
+.model .name { font-weight: 700; }
+.model .desc { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+.summary { background: var(--pc-soft); border-radius: 12px; padding: 18px 20px; font-weight: 500; }
+.small { font-size: 14px; color: var(--muted); }
+a { color: var(--pc); }
+a:focus-visible { outline: 2px solid var(--pc); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header style="display:grid;gap:18px">
+  <div class="eyebrow">初めての人向け ・ Windows 10 / 11（64 ビット・Intel か AMD の PC）</div>
+  <h1>Handy 日本語セットの入れ方</h1>
+  <p class="lead">ファイルを 1 つダブルクリックすると、声で文字入力するアプリ「Handy」の取得から、日本語の設定まで自動で進みます。あなたがする操作は、ボタンを押すことと、途中で 1 回、一覧から 1 つ選ぶことだけです。</p>
+  <dl class="facts">
+    <div><dt>かかる時間</dt><dd>約 15 分</dd></div>
+    <div><dt>お金</dt><dd>無料</dd></div>
+    <div><dt>ダウンロード量</dt><dd>約 1 GB</dd></div>
+    <div><dt>管理者のパスワード</dt><dd>要らない</dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>手順</h2>
+  <p class="tip">下の画面の絵は見本です。実際の画面と見た目が少し違うことがあります。</p>
+  <ol class="steps">
+
+    <li><div class="step">
+      <h3>ZIP ファイルを手に入れる</h3>
+      <p>ZIP は、複数のファイルを 1 つにまとめたファイルです。手に入れ方は 2 つあります。</p>
+      <ul>
+        <li>配った人から ZIP をもらう（LINE やメールなど）</li>
+        <li><a href="https://github.com/ibn5100-yuta/handy-ja-setup">handy-ja-setup のページ</a>（GitHub）で、緑の「Code」→「Download ZIP」を押す</li>
+      </ul>
+      <p class="tip">GitHub は、プログラムを置いておくサイトです。アカウントが無くても ZIP を落とせます。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>ZIP を展開する</h3>
+      <p>ダウンロードした ZIP を右クリックして「すべて展開」→「展開」を押します。同じ名前のフォルダができます。</p>
+      <div class="warn"><b>ここが一番つまずきやすい所です。</b> ZIP をダブルクリックして中を見ただけの状態では、インストーラーは動きません。必ず「すべて展開」してください。</div>
+    </div></li>
+
+    <li><div class="step">
+      <h3>「インストール.bat」をダブルクリックする</h3>
+      <p>展開したフォルダを開くと、次のように並んでいます。</p>
+      <div class="sample">
+        <span class="sample-label">見本：展開したフォルダの中</span>
+        <div class="files">
+          <div><span class="ico">フォルダ</span>docs</div>
+          <div><span class="ico">フォルダ</span>installer</div>
+          <div class="hl"><span class="ico">.bat</span>インストール.bat　← これをダブルクリック</div>
+          <div><span class="ico">.txt</span>カスタム単語の例.txt</div>
+          <div><span class="ico">.md</span>README.md</div>
+        </div>
+      </div>
+      <p class="tip">「.bat」が見えなくても、名前が「インストール」で歯車のような絵のファイルが同じものです。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>青い警告が出たら「詳細情報」→「実行」</h3>
+      <p>インターネットから落としたファイルを初めて開くと、Windows が念のため止めることがあります。<b>配った人から直接もらった ZIP か、上の handy-ja-setup のページから落とした ZIP の時だけ</b>、次へ進んでください。中で入れる Handy 本体は、公式の配布ページから落とし、中身が公式と一致するかと電子署名（作った人を証明するデータ）を確かめてから入れます。</p>
+      <div class="sample">
+        <span class="sample-label">見本：Windows の確認画面</span>
+        <div class="blue">
+          <div class="big">Windows によって PC が保護されました</div>
+          <div>Microsoft Defender SmartScreen は認識されないアプリの起動を停止しました。</div>
+          <span class="link">① 詳細情報</span>
+          <div class="btns"><span class="wbtn press">② 実行</span><span class="wbtn">実行しない</span></div>
+        </div>
+      </div>
+      <p class="tip">「実行」のボタンは、「詳細情報」を押した後にだけ出ます。青い画面でなく「発行元を確認できませんでした」という白い画面が出た時は、「実行」を押します。黒い画面（文字が流れる画面）も開きますが、終わるまでそのままにしておいてください。会社や学校の PC で「実行」が出ない時は、そこで止めて、その PC の管理者に相談してください。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>「始めますか？」で「OK」</h3>
+      <div class="sample">
+        <span class="sample-label">見本：インストーラーの最初の画面</span>
+        <div class="dlg">
+          <div class="dlg-title">Handy 日本語セット</div>
+          <div class="dlg-body">
+            <p>声で文字入力するアプリ「Handy」を入れて、日本語向けに設定します。</p>
+            <p>・インターネットから Handy と、声を文字にする AI をダウンロードします<br>・管理者のパスワードは要りません<br>・途中で 1 回、Handy の画面で音声モデルを選んでもらいます</p>
+          </div>
+          <div class="dlg-btns"><span class="btn press">OK</span><span class="btn">キャンセル</span></div>
+        </div>
+      </div>
+      <p>Handy のダウンロードと取り付けが自動で進みます（1〜2 分）。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>Handy の画面で、音声モデルを選ぶ</h3>
+      <p>音声モデルは、声を聞いて文字にする AI です。Handy の画面が開いて、インストーラーから次の案内が出ます。</p>
+      <ul>
+        <li>言語を聞かれたら「日本語」を選ぶ</li>
+        <li>音声モデルの一覧から <b>Fun-ASR Nano Multilingual</b> を選んで、ダウンロード（約 900 MB）する。見当たらなければ「全 ○ 個のモデルを表示」を押して探す</li>
+        <li>そのまま案内を進める。「さっそく試してみよう!」の画面では、試しに話してもよい</li>
+        <li>「準備完了です」の画面で「<b>完了</b>」を押す（同じ画面の「ログイン時に Handy を起動する」をオンにすると、PC の起動と同時に Handy が立ち上がる）</li>
+      </ul>
+      <div class="sample">
+        <span class="sample-label">見本：一覧の中で選ぶもの</span>
+        <div class="model">
+          <span class="name">Fun-ASR Nano Multilingual</span>
+          <span class="desc">Best for Japanese, good at Thai, Indonesian, Malay</span>
+        </div>
+      </div>
+      <p>Handy の「完了」を押したら、インストーラーの案内の画面に戻って「OK」を押します。</p>
+      <div class="warn"><b>OK を早く押しすぎた時</b>は「まだ Handy の最初の案内が終わっていないようです」と出ます。Handy の画面で最後の「完了」まで押してから、もう一度 OK を押せば続きから進みます。</div>
+      <p class="tip">このあと「Handy をいったん終了してください」と出ます。画面右下の Handy のアイコン（見えなければ「^」を押すと出る）を右クリックして「終了」を押し、それから OK を押します。分からなければ「キャンセル」を押すと、インストーラーが閉じます。書き終わると Handy は自動で開き直します。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>「AI 補正も使いますか？」は、分からなければ「いいえ」</h3>
+      <p>AI 補正は、話した文の誤変換を AI が直す機能です。Anthropic という会社の API キー（有料サービスを使うための、自分専用の合言葉）が要ります。持っていなければ「いいえ」で大丈夫です。あとからでも足せます。</p>
+      <p class="tip">「はい」を押した人は、出てきた枠に API キー（sk-ant- で始まる文字）を貼り付けて OK を押します。</p>
+    </div></li>
+
+    <li><div class="step">
+      <h3>「できました」が出たら、試す</h3>
+      <p>メモ帳を開いて、<span class="key">右 Ctrl</span> を押したまま「テストです」と話し、キーを離します。メモ帳に文字が入れば成功です。</p>
+      <p class="tip">右 Ctrl は、キーボードの右下、スペースキーの右の方にある「Ctrl」です。ノート PC には無いこともあります（その時は Handy の設定「一般」で別のキーにできます）。</p>
+    </div></li>
+
+  </ol>
+</section>
+
+<section>
+  <h2>ふだんの使い方</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>したいこと</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td>声で文字を入れる</td><td><span class="key">右 Ctrl</span> を押している間に話して、離す</td></tr>
+        <tr><td>AI に直してもらってから入れる（設定した人だけ）</td><td><span class="key">右 Shift</span> を押している間に話して、離す</td></tr>
+        <tr><td>録音を取り消す</td><td>話している途中で <span class="key">Esc</span></td></tr>
+        <tr><td>設定を開く</td><td>画面右下の Handy の絵（タスクトレイ）をクリック</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Handy は画面右下に常駐します。PC の起動と同時に立ち上げたい時は、Handy の設定「詳細設定」で「起動時に実行」をオンにします（オンにしない時は、スタートメニューから Handy を開きます）。声は PC の外へ送られません（AI 補正を使った時だけ、文字起こしした文と補正の指示文が送られます）。</p>
+</section>
+
+<section>
+  <h2>困ったとき</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>こうなった</th><th>こうする</th></tr></thead>
+      <tbody>
+        <tr><td>「ZIP の中から直接開いています」と出た</td><td>手順 2 の「すべて展開」をしてから、展開したフォルダの方の インストール.bat を開く</td></tr>
+        <tr><td>「うまくいきませんでした（番号: E-…）」が出た</td><td>画面の説明どおりにする。分からなければ、その番号を配った人に伝える。設定ファイル（settings_store.json）と、その控え（settings_store.json.bak-handyja-日時）は、API キーが入っていることがあるので送らない</td></tr>
+        <tr><td>「入っている Handy が古い版です」が出た</td><td>画面右下の Handy のアイコンを右クリック →「アップデートを確認…」で新しくしてから、もう一度 インストール.bat を開く</td></tr>
+        <tr><td>話しても文字が入らない</td><td>Windows の「設定」→「プライバシーとセキュリティ」→「マイク」で、マイクの使用がオンか確かめる</td></tr>
+        <tr><td>日本語でなく、中国語や英語になる</td><td>Handy の設定「モデル」で、選ばれているのが Fun-ASR Nano Multilingual か確かめ、違えばそれに替える。そのあと設定「一般」の言語が日本語か確かめる</td></tr>
+        <tr><td>Handy をやめたい</td><td>Windows の「設定」→「アプリ」→「インストールされているアプリ」→ Handy →「アンインストール」</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>インストーラーが中でしていること</h2>
+  <ol class="small" style="margin:0;padding-left:1.4em;display:grid;gap:6px">
+    <li>Handy が入っているか調べる。入っていれば、電子署名が本物か・新しさが足りるか（0.10.0 以上）を確かめる。入っていなければ、公式の配布ページ（github.com/cjpais/Handy）から作者が確かめた版（0.10.2）を落とし、中身の一致と電子署名を確かめてから入れる</li>
+    <li>Handy の最初の案内で、音声モデルを選んでもらい、「完了」まで済んだかを確かめる</li>
+    <li>AI 補正を使うか聞く（API キーは伏せ字で受け取る。Handy の中の Anthropic の接続先が公式と違えば設定しない）</li>
+    <li>Handy をいったん閉じ、言語＝日本語・右 Ctrl を押している間だけ録音、に書き換える。一時ファイルに書いて読み直してから入れ替えるので、途中で止まっても元の設定は残る。元の設定の控えも残して、Handy を起動し直す</li>
+  </ol>
+  <p class="small">Handy は cjpais さんと協力者が作った、無料で設計図が公開されているソフトです（MIT ライセンス）。このインストーラーと説明は非公式のまとめです。</p>
+</section>
+
+<p class="summary">一言でまとめると: ZIP を「すべて展開」して インストール.bat を開き、途中で Fun-ASR Nano Multilingual を選べば、右 Ctrl を押しながら話すだけで文字が入るようになります。</p>
+
+</div>
+
+</body>
+</html>
